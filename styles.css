@@ -404,3 +404,14 @@ a.sticker[hidden]{display:none}
 @media (max-width:640px){.form-prices ul{grid-template-columns:1fr}}
 a.eyebrow-link{text-decoration:none}
 a.eyebrow-link:hover{text-decoration:underline}
+/* pricing card spacing: more room after Salsa, Pickles centered and closer to Jams */
+.form-prices ul{display:flex;gap:0}
+.form-prices li:nth-child(1){flex:1.35 1 0;padding-right:28px}
+.form-prices li:nth-child(2){flex:.75 1 0;text-align:center;padding-right:6px}
+.form-prices li:nth-child(3){flex:1.3 1 0}
+@media (max-width:640px){.form-prices ul{flex-direction:column;gap:8px}.form-prices li:nth-child(n){flex:none;padding:0;text-align:left}}
+.form-prices li{align-content:start}
+.form-prices li span{white-space:nowrap}
+@media (max-width:640px){.form-prices li span{white-space:normal}}
+.form-prices li:nth-child(2){padding-right:16px}
+@media (max-width:640px){.form-prices li:nth-child(n){padding:0}}
