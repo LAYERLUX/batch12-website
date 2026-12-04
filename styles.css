@@ -415,3 +415,15 @@ a.eyebrow-link:hover{text-decoration:underline}
 @media (max-width:640px){.form-prices li span{white-space:normal}}
 .form-prices li:nth-child(2){padding-right:16px}
 @media (max-width:640px){.form-prices li:nth-child(n){padding:0}}
+/* pricing card: balanced, three equal centered columns with dividers */
+.form-prices{justify-items:center;text-align:center;padding:14px 12px}
+.form-prices .fp-head{justify-self:center}
+.form-prices ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:100%}
+.form-prices li,.form-prices li:nth-child(n){flex:none;padding:4px 10px;text-align:center;justify-items:center}
+.form-prices li + li{border-left:1px dashed var(--line)}
+.form-prices li span{white-space:normal}
+@media (max-width:640px){
+  .form-prices ul{grid-template-columns:1fr;gap:0}
+  .form-prices li + li{border-left:0;border-top:1px dashed var(--line)}
+  .form-prices li,.form-prices li:nth-child(n){padding:8px 0}
+}
