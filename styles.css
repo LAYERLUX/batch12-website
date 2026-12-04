@@ -332,3 +332,64 @@ footer.bottom small{opacity:.75;flex-basis:100%}
 .cart-empty{color:var(--muted);font-size:.92rem;margin:0}
 .turnaround{margin:0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--gold) 18%,var(--card));border:2px dashed var(--gold);font-size:.95rem;line-height:1.45}
 .turnaround b{color:var(--berry)}
+
+/* ---------- Everyday pricing ---------- */
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}}
+.price-card{background:var(--card);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:18px;padding:22px 24px;display:grid;gap:12px;align-content:start}
+.price-card h3{font-size:1.45rem}
+.price-card dl{margin:0;display:grid;gap:10px}
+.price-card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:2px dashed var(--line)}
+.price-card dl div:last-child{border-bottom:0;padding-bottom:0}
+.price-card dt{font-weight:700}
+.price-card dt span{display:block;font-weight:500;font-size:.85rem;color:var(--muted)}
+.price-card dd{margin:0;font-family:var(--display);font-size:2rem;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.price-notes{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.price-notes{grid-template-columns:1fr}}
+.price-notes p{margin:0;background:var(--sky);border-radius:14px;padding:14px 18px;line-height:1.5}
+.price-notes b{color:var(--lid-deep)}
+:root[data-theme="dark"] .price-notes b{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .price-notes b{color:var(--gold)}}
+
+/* ---------- December holiday special ---------- */
+.holiday{background-color:#9e1f3d;color:#fff8ec;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle,rgba(255,255,255,.35) 1.4px,transparent 2px),radial-gradient(circle,rgba(255,226,138,.35) 1px,transparent 1.6px);
+  background-size:70px 70px,31px 31px;background-position:8px 12px,0 0}
+.holiday-in{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding-block:40px}
+.holiday[hidden]{display:none}
+@media (max-width:860px){.holiday-in{grid-template-columns:1fr;justify-items:start;gap:20px;padding-block:32px}}
+.hol-stamp{width:140px;height:140px;border-radius:50%;background:#efb81f;color:#1b2a40;display:grid;place-content:center;text-align:center;transform:rotate(-8deg);box-shadow:0 0 0 6px rgba(255,255,255,.25),0 14px 28px rgba(0,0,0,.25)}
+.hol-stamp b{font-family:var(--display);font-weight:400;font-size:3rem;line-height:1}
+.hol-stamp small{font:800 .72rem/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.hol-body{display:grid;gap:10px;min-width:0}
+.hol-eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 .8rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#ffe28a}
+.flake{width:16px;height:16px;color:#ffe28a;flex:none}
+.holiday h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.holiday h2 .script{color:#ffe28a;font-size:1.15em}
+.hol-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.hol-list li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:10px 14px;display:grid;gap:2px}
+.hol-list b{font-size:1.02rem}
+.hol-list span{font-size:.84rem;opacity:.9}
+.hol-foot{margin:0;font-size:.95rem;opacity:.92}
+.hol-cta{white-space:nowrap}
+.holiday.compact .holiday-in{padding-block:28px}
+.holiday.compact .hol-stamp{width:112px;height:112px}
+.holiday.compact .hol-stamp b{font-size:2.4rem}
+.holb{flex:none;font:800 .64rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:#9e1f3d;color:#fff8ec;padding:5px 8px;border-radius:999px;margin-left:4px}
+.g-top .holb + .newb, .g-top .newb + .holb{margin-left:4px}
+a.sticker.hol-sticker{background:#9e1f3d;color:#fff8ec;text-decoration:none}
+a.sticker[hidden]{display:none}
+
+/* ---------- Order page pricing ---------- */
+.mini-prices{margin:10px 0 6px;display:grid;gap:10px}
+.mini-prices div{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.mini-prices dt{font-weight:800}
+.mini-prices dd{margin:0;color:var(--muted);font-size:.95rem}
+.fine-print{margin:10px 0 0;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.fine-print b{color:var(--ink)}
+.cart-est{margin:0;font-weight:800;color:var(--lid-deep);padding:10px 14px;border-radius:12px;background:var(--sky)}
+:root[data-theme="dark"] .cart-est{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cart-est{color:var(--ink)}}
+
+/* make the hidden attribute always win */
+[hidden]{display:none!important}

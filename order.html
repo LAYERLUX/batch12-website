@@ -20,6 +20,21 @@
   <p>Choose your flavors, jar sizes and how many you’d like. We’ll email you back to confirm availability, total and pickup or delivery details.</p>
 </div></section>
 <div class="gingham"></div>
+<section class="holiday compact" data-until="2027-01-01" aria-labelledby="hol-h"><div class="wrap holiday-in">
+  <div class="hol-stamp" aria-hidden="true"><small>On special</small><b>$12</b><small>a pint</small></div>
+  <div class="hol-body">
+    <span class="hol-eyebrow"><svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> December 2026 Holiday Special <svg class="flake" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+    <h2 id="hol-h">Holiday favorites, <span class="script">$12 a pint</span></h2>
+    <ul class="hol-list">
+      <li><b>24-Hour Apple Butter</b><span>also in 8 oz &amp; 4 oz</span></li>
+      <li><b>Apple Pie Jam</b><span>also in 8 oz &amp; 4 oz</span></li>
+      <li><b>Dilly Beans!!!</b><span>pint jars</span></li>
+    </ul>
+    <p class="hol-foot">Through the end of December, while they last. Perfect for gift baskets and holiday tables.</p>
+  </div>
+  <a class="btn btn-gold hol-cta" href="#p-flavor">Add it to my order</a>
+</div></section>
+<script>(function(){var n=new Date(),s=document.currentScript.previousElementSibling;if(s&&n>=new Date(s.getAttribute('data-until')+'T00:00:00'))s.hidden=true;})();</script>
 <section class="block"><div class="wrap order-wrap">
   <form class="order-form" name="order-request" method="POST" action="order-thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="orderForm">
     <input type="hidden" name="form-name" value="order-request">
@@ -44,6 +59,7 @@
         <button type="button" class="btn btn-gold" id="p-add">Add to order</button>
       </div>
       <ul class="cart" id="cart" aria-live="polite"></ul>
+      <p class="cart-est" id="cart-est" hidden></p>
       <p class="cart-empty" id="cart-empty">No jars added yet. Pick a flavor above, or browse the <a href="flavors.html#guide">Flavor Guide</a>.</p>
       <label class="f" for="o-items">Your order (filled in for you, or type it yourself)<textarea id="o-items" name="order-items" placeholder="Example: 2 × Peach Salsa, 16 oz, Medium"></textarea></label>
     </fieldset>
@@ -60,6 +76,16 @@
     <p style="color:var(--muted);font-size:.9rem">This is a request, not a payment. We’ll confirm by email before anything is final.</p>
   </form>
   <aside class="order-side">
+    <div class="contact-card price-side">
+      <span class="eyebrow">Everyday pricing</span>
+      <dl class="mini-prices">
+        <div><dt>Salsa</dt><dd>$16 pint (16 oz) · $8 half-pint (8 oz)</dd></div>
+        <div><dt>Pickles</dt><dd>$14 pint (16 oz)</dd></div>
+        <div><dt>Jams &amp; Fruit Spreads</dt><dd>$12 half-pint (8 oz) · $6 (4 oz)</dd></div>
+      </dl>
+      <p class="fine-print"><b>Flash sales &amp; specials</b> are posted on <a href="https://instagram.com/TheRealBatch12">Instagram</a> and Facebook.</p>
+      <p class="fine-print"><b>Limited Edition batches</b> may have special pricing, and some products may be available in additional sizes not listed here. Place your order and I’ll respond with details if additional options are available.</p>
+    </div>
     <div class="contact-card">
       <span class="eyebrow">How it works</span>
       <ol class="steps-mini">
@@ -85,16 +111,23 @@
   var f=document.getElementById('orderForm'),fl=document.getElementById('p-flavor'),sz=document.getElementById('p-size'),
       hw=document.getElementById('p-heat-wrap'),ht=document.getElementById('p-heat'),qty=document.getElementById('p-qty'),
       cartEl=document.getElementById('cart'),emptyEl=document.getElementById('cart-empty'),ta=document.getElementById('o-items'),msg=document.getElementById('orderMsg'),cart=[];
+
+  var CAT={};[].forEach.call(fl.querySelectorAll('optgroup'),function(g){[].forEach.call(g.querySelectorAll('option'),function(op){CAT[op.value]=g.label;});});
+  var RULES={'Salsas':{'16':16,'8':8},'Pickles':{'16':14},'Jams':{'8':12,'4':6},'Fruit Spreads':{'8':12,'4':6}};
+  var SPECIAL={'24-hour-apple-butter':1,'traditional-apple-pie-jam':1,'dilly-beans':1};
+  var specialOn=new Date()<new Date('2027-01-01T00:00:00');
+  function price(slug,size){if(specialOn&&SPECIAL[slug]&&size==='16')return 12;var r=RULES[CAT[slug]];return r&&r[size]?r[size]:null;}
   function opts(sel,arr,suf){sel.innerHTML='';arr.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+(suf||'');sel.appendChild(o);});}
   function pick(){var d=D[fl.value];if(!d){sz.disabled=true;opts(sz,['Pick a flavor first']);hw.hidden=true;return;}
-    sz.disabled=false;opts(sz,d.sizes,' oz');if(d.heats.length){hw.hidden=false;opts(ht,d.heats);}else hw.hidden=true;}
-  function line(it){return it.qty+' × '+it.name+', '+it.size+' oz'+(it.heat?', '+it.heat:'');}
+    sz.disabled=false;opts(sz,d.sizes,' oz');[].forEach.call(sz.options,function(op){var p=price(fl.value,op.value);if(p)op.textContent=op.value+' oz · $'+p+(specialOn&&SPECIAL[fl.value]&&op.value==='16'?' (holiday special)':'');});if(d.heats.length){hw.hidden=false;opts(ht,d.heats);}else hw.hidden=true;}
+  function line(it){return it.qty+' × '+it.name+', '+it.size+' oz'+(it.heat?', '+it.heat:'')+(it.price?' ($'+it.price+' each)':'');}
+  function totals(){var t=0,all=true;cart.forEach(function(it){if(it.price)t+=it.price*it.qty;else all=false;});return {t:t,all:all};}
   function render(){cartEl.innerHTML='';cart.forEach(function(it,i){var li=document.createElement('li');var s=document.createElement('span');s.textContent=line(it);
     var b=document.createElement('button');b.type='button';b.textContent='Remove';b.setAttribute('aria-label','Remove '+it.name);b.onclick=function(){cart.splice(i,1);render();};
-    li.appendChild(s);li.appendChild(b);cartEl.appendChild(li);});emptyEl.hidden=cart.length>0;ta.value=cart.map(line).join('\n');}
+    li.appendChild(s);li.appendChild(b);cartEl.appendChild(li);});emptyEl.hidden=cart.length>0;var T=totals(),est=document.getElementById('cart-est');if(cart.length){est.hidden=false;est.textContent=T.all?'Estimated total: $'+T.t+' (I’ll confirm by email)':(T.t?'Estimated total so far: $'+T.t+' + items I’ll price by email':'I’ll confirm prices and your total by email');}else est.hidden=true;ta.value=cart.map(line).join('\n')+(cart.length?'\n'+est.textContent:'');}
   fl.addEventListener('change',pick);
   document.getElementById('p-add').addEventListener('click',function(){var d=D[fl.value];if(!d){msg.textContent='Choose a flavor first.';fl.focus();return;}
-    var n=Math.max(1,parseInt(qty.value,10)||1);cart.push({name:d.name,size:sz.value,heat:d.heats.length?ht.value:'',qty:n});msg.textContent='';render();fl.value='';pick();qty.value=1;});
+    var n=Math.max(1,parseInt(qty.value,10)||1);cart.push({name:d.name,size:sz.value,heat:d.heats.length?ht.value:'',qty:n,price:price(fl.value,sz.value)});msg.textContent='';render();fl.value='';pick();qty.value=1;});
   (function(){var d=document.getElementById('o-date'),t=new Date();var p=function(n){return (n<10?'0':'')+n};d.min=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate());})();
   var h=(location.hash||'').slice(1);if(h&&D[h]){fl.value=h;pick();}
   f.addEventListener('submit',function(e){
